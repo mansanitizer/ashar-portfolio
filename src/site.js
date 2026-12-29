@@ -1,16 +1,16 @@
 import './site.css';
 import { api } from './utils/api.js';
-import { DESIGN_SEED } from './design-seed.js';
+import './workbench.js';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const read = (key, fallback) => { try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; } };
 const save = (key, value) => { try { localStorage.setItem(key, value); } catch { /* Preferences still work for this visit. */ } };
 let theme = read('theme', 'light');
-let accent = read('portfolio-accent', '#3155e7');
+let accent = read('portfolio-accent', '#b34320');
 let contrast = read('colorblindMode', 'false') === 'true';
 let tracking = read('trackingEnabled', 'true') !== 'false';
-const accents = ['#3155e7', '#8b4bce', '#17755d', '#a43b4a', '#695428'];
+const accents = ['#b34320', '#3155e7', '#8b4bce', '#17755d', '#a43b4a', '#695428'];
 function applyPreferences() {
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.contrast = String(contrast);
@@ -18,7 +18,7 @@ function applyPreferences() {
     $('#theme-setting').checked = theme === 'dark';
     $('#contrast-setting').checked = contrast;
     $('#tracking-setting').checked = tracking;
-    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#171a21' : '#f8f9fb';
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1c211d' : '#f8f7f1';
     $$('[data-accent]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.accent === accent)));
 }
 applyPreferences();
@@ -30,22 +30,6 @@ $('#contrast-setting').addEventListener('change', event => { contrast = event.ta
 $('#tracking-setting').addEventListener('change', event => { tracking = event.target.checked; save('trackingEnabled', tracking); tracking ? window.posthog?.opt_in_capturing?.() : window.posthog?.opt_out_capturing?.(); if (tracking) initializeAnalytics(); });
 $$('[data-accent]').forEach(button => button.addEventListener('click', () => changeAccent(button.dataset.accent)));
 $('#random-accent').addEventListener('click', randomAccent);
-
-// A deterministic radial mark derived from the original 20-digit design seed.
-const mark = $('#seed-mark');
-if (mark) {
-    let state = BigInt(DESIGN_SEED);
-    document.body.dataset.designSeed = DESIGN_SEED;
-    const random = () => { state = (state * 6364136223846793005n + 1442695040888963407n) & ((1n << 64n) - 1n); return Number(state >> 32n) / 4294967296; };
-    for (let i = 0; i < 40; i++) {
-        const angle = i / 40 * Math.PI * 2;
-        const inner = 20 + random() * 13;
-        const outer = 70 + random() * 12;
-        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        for (const [key, value] of Object.entries({ x1: 90 + Math.cos(angle) * inner, y1: 90 + Math.sin(angle) * inner, x2: 90 + Math.cos(angle) * outer, y2: 90 + Math.sin(angle) * outer, stroke: 'currentColor', 'stroke-width': 1.3 })) line.setAttribute(key, value);
-        mark.append(line);
-    }
-}
 
 // Native dialogs provide focus containment, Escape dismissal, and focus return.
 function openDialog(id) { const dialog = $(id); if (dialog && !dialog.open) dialog.showModal(); }
@@ -77,8 +61,9 @@ certs.forEach((button, index) => button.addEventListener('click', () => { certIn
 $('#certificate-prev')?.addEventListener('click', () => { if (certIndex > 0) { certIndex--; updateCertificate(); } });
 $('#certificate-next')?.addEventListener('click', () => { if (certIndex < certs.length - 1) { certIndex++; updateCertificate(); } });
 $('#certificate-zoom')?.addEventListener('click', event => event.currentTarget.setAttribute('aria-pressed', String($('.certificate-image').classList.toggle('zoomed'))));
-$('#video-open')?.addEventListener('click', () => {
-    $('#video-frame').innerHTML = '<iframe src="https://www.youtube.com/embed/IlZNzD0GKhw?autoplay=1" title="Ashar Rai Mujeeb introduction" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+$('#video-open')?.addEventListener('click', event => {
+    event.preventDefault();
+    $('#video-frame').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/IlZNzD0GKhw?autoplay=1" title="Ashar Rai Mujeeb on the NextLeap podcast" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
     openDialog('#video-dialog');
 });
 $('#video-dialog')?.addEventListener('close', () => { $('#video-frame').replaceChildren(); });
@@ -98,7 +83,7 @@ function filterProjects() {
         card.hidden = !((filter === 'All' || card.dataset.category === filter) && card.dataset.search.includes(search));
         if (!card.hidden) count++;
     });
-    $('#project-count').textContent = `${count} PROJECT${count === 1 ? '' : 'S'}`;
+    $('#project-count').textContent = `${count} project${count === 1 ? '' : 's'}`;
     $('#no-projects').hidden = count !== 0;
 }
 $$('[data-filter]').forEach(button => button.addEventListener('click', () => {

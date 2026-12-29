@@ -1,15 +1,17 @@
+import {projects} from '../src/content/projects.js';
+import {featured} from '../src/content/bench.js';
 import { test, expect } from '@playwright/test';
 
 // All requests that would submit contact details are intercepted.
 test('project filters combine with search and provide an empty state', async ({ page }) => {
   await page.goto('/playground.html');
   await page.getByRole('button', { name: 'Hardware', exact: true }).click();
-  await expect(page.locator('.project-card:visible')).toHaveCount(1);
+  await expect(page.locator('.project-card:visible')).toHaveCount([...projects,...featured].filter(p=>p.category==="Hardware").length);
   await page.getByRole('searchbox').fill('missing project');
   await expect(page.locator('#no-projects')).toBeVisible();
   await page.getByRole('searchbox').fill('');
   await page.getByRole('button', { name: 'All', exact: true }).click();
-  await expect(page.locator('.project-card:visible')).toHaveCount(11);
+  await expect(page.locator('.project-card:visible')).toHaveCount(projects.length+featured.length);
 });
 
 test('certificate dialog supports keyboard access, navigation, and focus return', async ({ page }) => {

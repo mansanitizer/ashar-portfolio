@@ -1,13 +1,17 @@
 {
-  "name": "Ashar Rai Mujeeb - Product Manager",
-  "short_name": "Ashar PM",
-  "description": "Building fintech products that drive 2x growth and 60% increase in user engagement",
+  "name": "Ashar Rai Mujeeb | Product and hardware",
+  "short_name": "Ashar",
+  "description": "Selected work, hardware experiments, and field notes.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#FF6600",
+  "background_color": "#f8f7f1",
+  "theme_color": "#f8f7f1",
   "orientation": "portrait-primary",
-  "categories": ["business", "portfolio", "fintech"],
+  "categories": [
+    "business",
+    "portfolio",
+    "fintech"
+  ],
   "lang": "en",
   "dir": "ltr",
   "icons": [

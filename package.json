@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Personal portfolio of Ashar Rai Mujeeb \u2014 fintech, AI, and hardware",
+  "description": "Personal portfolio of Ashar Rai Mujeeb — fintech, AI, and hardware",
   "author": "Ashar Rai Mujeeb",
   "scripts": {
     "dev": "vite",
@@ -17,7 +17,8 @@
     "axios": "^1.7.2",
     "papaparse": "^5.5.3",
     "react": "^19.1.1",
-    "react-dom": "^19.1.1"
+    "react-dom": "^19.1.1",
+    "three": "0.181.2"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "2026-12-30-the-console-on-my-desk",
+    "date": "2026-12-30",
+    "title": "Eight seconds in, 0.79 seconds out",
+    "description": "My PS5 transcribed eight seconds of speech in less than one. Why was the voice agent still taking about two and a half?",
+    "tags": [
+      "Hardware",
+      "Local inference"
+    ],
+    "sections": [
+      {
+        "heading": "A games console, briefly off duty",
+        "paragraphs": [
+          "A PlayStation is an odd thing to have on a workbench right up until you remember what is inside it: a GPU I already own. So I gave mine a job other than running a game.",
+          "In PSllama, one of those jobs is speech recognition. On my test console, Whisper large-v3-turbo transcribed an eight-second clip in 0.79 seconds. I like that number. It is also the wrong number to quote if someone asks how long the voice agent makes them wait."
+        ]
+      },
+      {
+        "heading": "Where the clock starts",
+        "paragraphs": [
+          "In the voice-agent test, the first audio response arrived in about 2.5 seconds. Transcribing an existing audio clip and answering a person are different jobs. The second one also has to work out what to say and start saying it.",
+          "You cannot subtract 0.79 from 2.5 and call the difference a precise breakdown. They are separate measurements. To locate the wait, I would timestamp the end of the utterance, the transcript, the first generated token, and the first playable audio chunk in the same run."
+        ]
+      },
+      {
+        "heading": "The number I would put on the wall",
+        "paragraphs": [
+          "If I am talking to the box, I care about the gap after I stop talking. The model can have its tokens per second. My ears are timing something else."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "PSllama: experiments, hardware and measurements",
+        "url": "https://github.com/mansanitizer/psllama"
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-29-juke-repeat-suppression",
+    "date": "2026-12-29",
+    "title": "When a playlist model repeats itself",
+    "description": "A small weight edit in Juke made repeated tracks rarer. The experiment is a useful lesson in choosing the right AI product metric.",
+    "tags": [
+      "AI",
+      "Evaluation",
+      "Mechanistic interpretability"
+    ],
+    "sections": [
+      {
+        "heading": "The failure is in the product, not the benchmark",
+        "paragraphs": [
+          "A generative playlist system only has a few seconds to convince someone it understood their taste. An answer that looks plausible but repeats a track wastes one of the slots the person asked for. Language-model loss alone does not tell us whether that particular failure is happening.",
+          "Juke is my experimental 1.7-billion-parameter playlist model. It uses semantic song IDs: instead of only generating artist and title strings, it emits a short address for each item in its learned catalog. This makes validity, identity and duplicate detection much more tractable than evaluating prose alone."
+        ]
+      },
+      {
+        "heading": "Measure the failure, then intervene",
+        "paragraphs": [
+          "The v1.1 model card documents an intervention rather than another training run. The experiment identified candidate attention heads associated with repetition, compared causal edits with controls, and amplified four copy-suppression heads by a factor of two.",
+          "Across 110 prompts using greedy decoding, the reported repeat rate fell from 5% to 1.8%. Valid song IDs remained at 99.9%. These figures describe that particular evaluation protocol; they are not a user retention metric or a guarantee for every prompt."
+        ]
+      },
+      {
+        "heading": "What I would measure next",
+        "paragraphs": [
+          "The next product question is whether a playlist actually serves the request. Fewer duplicates help, but aggressively suppressing repetition may also move the model away from a narrow musical style. A useful follow-up would stratify new prompts by genre breadth, check exact catalog identity, and ask listeners to rate relevance and variety separately.",
+          "The takeaway for AI product work: find a user-visible failure you can name, measure it in a way that survives repeated experiments, and test the trade-off. A tiny intervention that improves the intended task can be more valuable than a much larger model that does not."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Juke model card: v1.1 evaluation and limitations",
+        "url": "https://huggingface.co/asharrm/juke-1.7b-dev"
+      }
+    ]
+  }
+]

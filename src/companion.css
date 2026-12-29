@@ -1,0 +1,192 @@
+/* Companion apps keep their own controls; the type and materials match the portfolio. */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/bench/fonts/work-regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/bench/fonts/work-bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --superhot-white: #f8f7f1;
+  --superhot-black: #232923;
+  --superhot-red: #b34320;
+  --superhot-grey: #8e9689;
+  --superhot-dark-grey: #52594f;
+}
+body {
+  font-family: "Space Grotesk", Arial, sans-serif;
+}
+.app-back {
+  display: block;
+  width: max-content;
+  max-width: calc(100% - 36px);
+  margin: 18px auto;
+  padding: 6px 14px;
+  border: 1px solid #b3b6a9;
+  border-radius: 6px;
+  color: #252b24;
+  text-decoration: none;
+  font-size: 0.9rem;
+  background: #f8f7f1;
+}
+.app-back:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #b34320;
+  outline-offset: 3px;
+}
+.app-back:hover {
+  text-decoration: underline;
+}
+.game-title {
+  letter-spacing: -0.055em !important;
+  text-transform: none !important;
+}
+.game-container {
+  font-family: "Space Grotesk", Arial, sans-serif;
+}
+.game-title,
+.start-game-btn,
+.result-number {
+  font-family: "Space Grotesk", Arial, sans-serif !important;
+}
+body.prep {
+  margin: 0;
+  background: #f8f7f1;
+  color: #242a23;
+  line-height: 1.5;
+}
+.prep * {
+  box-sizing: border-box;
+}
+.prep #root {
+  padding: 2vw clamp(14px, 5vw, 60px) 5vw;
+}
+.prep .mx-auto {
+  max-width: 980px;
+  margin-inline: auto;
+}
+.prep h1,
+.prep h2,
+.prep h3 {
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  margin-top: 0;
+}
+.prep h1 {
+  font-size: clamp(29px, 4.5vw, 60px);
+}
+.prep .rounded-lg {
+  border-block: 1px solid #c0c3b6;
+  border-radius: 0;
+}
+.prep .bg-white {
+  background: transparent;
+}
+.prep .p-4,
+.prep .p-6 {
+  padding: clamp(10px, 1.7vw, 20px) 0;
+}
+.prep .mb-6 {
+  margin-bottom: 20px;
+}
+.prep .mb-4 {
+  margin-bottom: 12px;
+}
+.prep .mb-2,
+.prep .mb-3 {
+  margin-bottom: 8px;
+}
+.prep .border-t,
+.prep .border-b {
+  border-block: 1px solid #c0c3b6;
+}
+.prep .flex {
+  display: flex;
+  gap: 8px;
+}
+.prep .flex-wrap {
+  flex-wrap: wrap;
+}
+.prep .justify-between {
+  justify-content: space-between;
+}
+.prep .items-center {
+  align-items: center;
+}
+.prep .grid {
+  display: grid;
+  gap: 8px;
+}
+.prep .grid-cols-1 {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+.prep .grid-cols-10 {
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+}
+.prep label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.prep select,
+.prep button {
+  color: inherit;
+  font: inherit;
+  min-height: 37px;
+  border-radius: 6px;
+  border: 1px solid #b4b8a9;
+  padding: 5px 10px;
+  background: #f0f0e7;
+}
+.prep select {
+  width: 100%;
+}
+.prep button {
+  cursor: pointer;
+}
+.prep .text-white {
+  background: #283128;
+  color: #fbfaf2;
+  border-color: #283128;
+}
+.prep button:disabled {
+  opacity: 0.45;
+}
+.prep .rounded-full {
+  padding: 3px 7px;
+  border: 1px solid #c6c8bb;
+  border-radius: 5px;
+  font-size: 0.78rem;
+}
+.prep .text-gray-600,
+.prep .text-gray-700 {
+  color: #555d50;
+}
+.prep p {
+  max-width: 78ch;
+}
+.prep .border-l-4 {
+  border-left: 3px solid #b34320;
+  padding-left: 15px;
+}
+.prep .text-xl {
+  font-size: 1.4rem;
+}
+.prep .text-lg {
+  font-size: 1.1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

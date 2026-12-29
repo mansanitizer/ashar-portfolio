@@ -2,6 +2,7 @@
 // Import CSS styles
 import './styles/main.css';
 import './styles/game.css';
+import './companion.css';
 
 // Import API client for future backend integration
 import { api, apiUtils } from './utils/api.js';
