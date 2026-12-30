@@ -32,3 +32,6 @@ Thumbs.db
 # Browser test artifacts
 /test-results/
 /playwright-report/
+
+# Legacy companion pages build
+legacy-dist/

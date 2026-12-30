@@ -3,15 +3,16 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Personal portfolio of Ashar Rai Mujeeb — fintech, AI, and hardware",
+  "description": "Personal portfolio of Ashar Rai Mujeeb \u2014 fintech, AI, and hardware",
   "author": "Ashar Rai Mujeeb",
   "scripts": {
-    "dev": "vite",
-    "build": "npm run generate && vite build",
+    "dev": "npm run build && vite preview --host 127.0.0.1",
+    "build": "node scripts/build-public-98.mjs",
     "preview": "vite preview",
     "serve": "vite preview",
-    "generate": "node scripts/generate-site.mjs",
-    "test:e2e": "playwright test"
+    "generate": "node scripts/build-public-98.mjs --portfolio-only",
+    "test:e2e": "playwright test",
+    "test": "node portfolio98/test-mine.mjs && node scripts/check-public-98.mjs"
   },
   "dependencies": {
     "axios": "^1.7.2",

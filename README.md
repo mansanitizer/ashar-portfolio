@@ -1,3 +1,7 @@
+# Windows 98 portfolio
+
+The primary portfolio is a static, responsive Windows 98-inspired desktop. Its source lives in `portfolio98/`; `npm run build` generates the site in `dist/` and retains the existing game and interview-prep companion routes. `npm test` validates the Minesweeper engine and all built internal paths. The blog contains published entries only. Interface settings and Minesweeper best times use browser-local storage.
+
 # Neobrutal Portfolio for Ashar Rai Mujeeb
 
 A minimal, neobrutal-style portfolio website for a product manager, featuring a modern design with dark/light mode switching, accent color picker, and mobile optimization.

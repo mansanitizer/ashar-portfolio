@@ -1,0 +1,134 @@
+:root{--desk-shadow:#005b5b}
+.window{box-shadow:inset 1px 1px white,inset -1px -1px #808080,5px 5px var(--desk-shadow)}
+.shortcut{min-height:75px;padding:4px 2px;gap:5px}
+.shortcut .pixel{width:34px;height:34px}
+.shortcut.cv-file{min-height:87px}
+.shortcuts{gap:5px}
+.shortcut.accessory{font-size:12px}
+.shortcut.accessory .pixel{width:31px;height:31px}
+.window-tabs a{padding-inline:9px}
+.window-tabs{overflow:auto;scrollbar-width:thin}
+.utility{max-width:870px;margin:0 auto}
+.utility-title{margin-bottom:19px}
+.utility-title p{margin:9px 0 0;font-size:16px}
+.mine-shell{background:#c0c0c0;box-shadow:inset 1px 1px #fff,inset -1px -1px #111;width:max-content;max-width:100%;margin-inline:auto;padding:12px;display:block}
+.mine-top{display:flex;gap:10px;align-items:end;justify-content:space-between;margin-bottom:11px}
+.mine-top label,.control-group label:not(.check-row){font:13px/1.35 var(--chrome);display:block;font-weight:bold}
+select{font:14px/1.2 var(--chrome);min-height:38px;color:#111;background:white;border:2px solid #808080;border-right-color:#fff;border-bottom-color:#fff;border-radius:0;max-width:100%;padding:6px}
+.mine-top select{display:block;margin-top:3px;max-width:100%}
+.mine-top .button{padding-inline:12px;min-height:38px}
+.mine-display{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:10px;border:2px solid #808080;border-right-color:white;border-bottom-color:white;min-width:0;margin-bottom:11px}
+.mine-display>div{min-width:0;display:grid;gap:3px;justify-items:center}
+.mine-display>div>span{font:11px/1.1 var(--chrome)}
+.led-number{display:block;background:#190708;border:1px solid #808080;color:#ff443c;box-shadow:inset 2px 2px #2d0b0b;min-width:3ch;text-align:center;padding:1px 6px;font:700 27px/1.1 "Courier New",monospace;letter-spacing:1px}
+.face-button{width:41px;height:41px;background:#c0c0c0;border:2px solid white;border-right-color:#444;border-bottom-color:#444;padding:4px}
+.face-button svg{width:25px;height:25px;display:block;margin:auto}
+.mine-mode{display:flex;gap:6px;margin-bottom:8px}
+.mine-mode .button{flex:1;min-height:42px;padding:8px}
+.mine-mode button[aria-pressed=true]{border-color:#111;background:#e4e4e4;box-shadow:inset 2px 2px #808080,inset -2px -2px #fff}
+.reveal-symbol{width:14px;height:14px;border:2px solid white;border-right-color:#808080;border-bottom-color:#808080;background:#c0c0c0;display:inline-block;flex-shrink:0}
+.flag-symbol{width:15px;height:17px;display:inline-block;position:relative;flex-shrink:0}
+.flag-symbol::before{content:"";position:absolute;left:4px;top:1px;width:10px;height:8px;background:#b60017;clip-path:polygon(0 0,100% 50%,0 100%)}
+.flag-symbol::after{content:"";position:absolute;left:3px;top:1px;width:2px;height:15px;background:#101010;box-shadow:2px 14px #111,-2px 14px #111}
+.mini-mine{width:18px;height:18px;background:#111;clip-path:polygon(44% 0,56% 0,56% 20%,75% 20%,86% 8%,94% 16%,81% 32%,81% 43%,100% 43%,100% 57%,80% 57%,80% 70%,92% 84%,84% 92%,70% 80%,56% 80%,56% 100%,44% 100%,44% 80%,30% 80%,14% 92%,6% 84%,20% 69%,20% 57%,0 57%,0 43%,20% 43%,20% 31%,6% 16%,14% 8%,28% 20%,44% 20%);display:block;position:relative}
+.mini-mine::after{content:"";position:absolute;top:5px;left:6px;width:4px;height:4px;background:white}
+.mine-board-scroll{overflow:auto;background:#999;max-width:100%;border:2px solid #808080;border-right-color:white;border-bottom-color:white;padding:1px;overscroll-behavior:contain}
+.mine-board{--cell:32px;display:grid;grid-template-columns:repeat(var(--board-size,9),var(--cell));width:max-content;gap:0;padding:0}
+.mine-cell{width:var(--cell);height:var(--cell);padding:0;background:#c0c0c0;border:2px solid #fff;border-right-color:#777;border-bottom-color:#777;box-shadow:inset -1px -1px #555;display:grid;place-items:center;font:700 17px/1 "Courier New",monospace;color:#111;touch-action:manipulation;user-select:none}
+.mine-cell:hover:not(.opened){background:#ddd}
+.mine-cell.opened{border:1px solid #8c8c8c;box-shadow:none;background:#c8c8c8}
+.mine-cell.exploded{background:#f04d4d}
+.mine-cell.wrong{background:#f4adad;text-decoration:line-through}
+.mine-cell:focus-visible{outline:2px dashed #000080;outline-offset:-4px;position:relative;z-index:1}
+.mine-cell[data-number="1"]{color:#0000ad}
+.mine-cell[data-number="2"]{color:#116600}
+.mine-cell[data-number="3"]{color:#b00000}
+.mine-cell[data-number="4"]{color:#000060}
+.mine-cell[data-number="5"]{color:#7a1d1d}
+.mine-cell[data-number="6"]{color:#005e65}
+.mine-cell[data-number="7"]{color:#222}
+.mine-cell[data-number="8"]{color:#525252}
+.mine-status{border:1px solid #808080;border-bottom-color:#fff;border-right-color:#fff;min-height:41px;padding:8px;font:12px/1.4 var(--chrome);margin:10px 0}
+.mine-best{display:flex;gap:8px;justify-content:space-between;align-items:center;font:12px/1.3 var(--chrome)}
+.mine-best strong{color:#000080;font-size:14px}
+.game-help{margin:18px auto 0;max-width:575px}
+.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;background:#c0c0c0;padding:17px;border:1px solid #808080;box-shadow:inset 1px 1px #fff}
+.control-group{border:1px solid #777;box-shadow:1px 1px #eee;min-width:0;padding:15px 14px 16px;margin:0}
+.control-group legend{padding:0 6px;font:700 14px/1 var(--chrome)}
+.control-group select{display:block;width:100%;margin:4px 0 12px}
+.control-group .check-row{display:flex;min-height:46px;gap:6px;align-items:center;font:14px/1.3 var(--chrome)}
+.check-row input{width:20px;height:20px;accent-color:#000080}
+.control-group small{font-size:12px;line-height:1.35;display:block;color:#444;margin-top:8px}
+.control-group .button{width:100%;margin:5px 0 3px}
+.display-preview{display:grid;justify-items:center;margin:0 auto 13px;max-width:200px}
+.monitor-frame{width:138px;height:97px;background:#c0c0c0;border:3px solid #fff;border-right-color:#656565;border-bottom-color:#656565;box-shadow:1px 1px #333;padding:8px 8px 11px;position:relative}
+.monitor-screen{height:100%;position:relative;background:var(--teal);border:2px solid #808080;border-right-color:#e9e9e9;border-bottom-color:#e9e9e9}
+.monitor-led{position:absolute;bottom:3px;right:8px;width:5px;height:3px;background:#057900}
+.monitor-stand{height:7px;width:54px;background:#919191;border-left:2px solid #fff;border-bottom:2px solid #444}
+.tiny-window{position:absolute;top:11px;left:15px;width:62px;height:32px;background:white;border:2px solid #ddd;border-right-color:#333;border-bottom-color:#333;padding:2px;color:#111}
+.tiny-window i{display:block;height:7px;background:#000080;margin-bottom:3px}
+.tiny-window b{font:6px/1 monospace}
+.tiny-task{position:absolute;bottom:0;height:6px;background:#c0c0c0;left:0;right:0;border-top:1px solid white}
+.settings-actions{margin-top:17px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.settings-actions p{color:#555;font-size:13px;margin:0}
+.crt-on::after{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 3px,#0527270a 3px 4px)}
+.large-type .app-content{font-size:18px}
+.large-type .intro p:not(.role),.large-type .detail p,.large-type .utility-title p{font-size:19px}
+.large-type .file-row small{font-size:16px}
+#screensaver{margin:0;padding:0;border:0;position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100%;background:#000917;overflow:hidden;z-index:2000}
+#screensaver::backdrop{background:#000}
+#saver-canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+#saver-exit{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#101c2d;color:#fff;border:1px solid #b4d5e3;padding:10px 14px;white-space:nowrap;min-height:44px;font:13px/1.3 var(--chrome);box-shadow:2px 2px #000}
+#saver-exit:focus-visible{outline:2px dotted white}
+@media(min-width:768px) and (max-height:810px){.shortcuts{gap:3px}.shortcut{min-height:64px}.shortcut.cv-file{min-height:73px}.shortcut .pixel{width:28px;height:28px}}
+@media(max-width:767px){
+.shortcuts{grid-template-columns:repeat(6,minmax(0,1fr));gap:1px}
+.shortcut,.shortcut.cv-file{min-height:62px;gap:4px;padding:4px 1px}
+.shortcut .pixel,.shortcut.accessory .pixel{width:28px;height:28px}
+.shortcut.accessory{grid-column:span 3;flex-direction:row;min-height:45px;gap:8px;font-size:12px;border-color:#8dc7c7;background:#005e5e}
+.shortcut.accessory .pixel{width:22px;height:22px}
+.mine-shell{padding:8px;width:100%;max-width:100%}
+.mine-board{--cell:32px}
+.utility .utility-title{margin-bottom:16px}
+.utility-title h1{font-size:31px}
+.mine-top{gap:8px}
+.mine-top .button{font-size:12px}
+.mine-display{gap:6px;padding:8px 5px}
+.led-number{font-size:24px}
+.mine-board-scroll{width:100%;max-width:100%}
+.control-grid{display:block;padding:11px}
+.control-group{margin:0 0 16px;padding:13px}
+.control-group:last-child{margin-bottom:0}
+.control-group .check-row{font-size:14px}
+.control-group select{min-height:44px}
+.start-menu{max-height:calc(100dvh - var(--taskbar) - 20px);overflow:auto}
+}
+@media(max-width:359px){.shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}.shortcut.accessory{grid-column:span 3}.mine-board{--cell:31px}}
+@media(prefers-reduced-motion:reduce){#screensaver,*{scroll-behavior:auto!important}}
+html.saver-active,html.saver-active body{overflow:hidden}
+@media(max-width:767px){
+  #game.app-content{padding-top:16px}
+  #game .utility-title{margin-bottom:10px}
+  #game .utility-title p{font-size:14px;margin:5px 0 0}
+  .mine-shell{padding-inline:6px}
+  .mine-top{margin-bottom:7px}
+  .mine-display{padding-block:5px;margin-bottom:7px}
+  .mine-mode{margin-bottom:6px}
+  .mine-board-scroll{padding:0}
+}
+@media(max-width:374px){.mine-board[data-level=beginner]{--cell:29px}}
+@media(min-width:768px){
+  .utility{padding:22px 30px}
+  .utility-title{margin-bottom:13px}
+  .utility-title h1{font-size:36px}
+  .utility-title p{margin-top:6px}
+  .mine-display{padding-block:7px;margin-bottom:8px}
+  .mine-shell{padding:10px}
+  .mine-top{margin-bottom:8px}
+  .mine-mode{margin-bottom:7px}
+  .mine-status{margin-block:7px;min-height:35px}
+  .game-help{margin-top:11px}
+  .control-grid{padding:13px;gap:12px}
+  .control-group{padding:12px}
+  .display-preview{margin-bottom:9px}
+}

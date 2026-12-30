@@ -70,14 +70,33 @@
 # Redirect rules for resume download
 [[redirects]]
   from = "/cv"
-  to = "/resume.pdf"
+  to = "/cv.pdf"
   status = 301
+
+# Direct CV download
+[[headers]]
+  for = "/cv.pdf"
+  [headers.values]
+    Content-Disposition = "attachment; filename=Ashar-Rai-Mujeeb-CV.pdf"
 
 # Headers for resume download to force attachment
 [[headers]]
   for = "/resume.pdf"
   [headers.values]
     Content-Disposition = "attachment; filename=Ashar_CV.pdf"
+
+# Retired unapproved blog drafts lead to the empty blog archive.
+[[redirects]]
+  from = "/blog/2026-12-29-juke-repeat-suppression.html"
+  to = "/blog.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-12-30-the-console-on-my-desk.html"
+  to = "/blog.html"
+  status = 301
+  force = true
 
 # Handle 404s for missing pages
 [[redirects]]

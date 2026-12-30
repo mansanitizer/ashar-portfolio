@@ -22,7 +22,7 @@ export const featured = [
     tags: ["Qwen3", "Fine-tuning", "Model evaluation"],
     external: "https://huggingface.co/asharrm/juke-1.7b-dev",
     externalLabel: "Hugging Face model card",
-    longform: `<p>I wanted to learn how to train a model. A playlist sounded more interesting than another chatbot.</p><h2>Records, not recommendations in prose</h2><p>Juke generates semantic song IDs rather than a plausible-looking list of titles. That gives the experiment a measurable failure: did it recommend the same track twice?</p><p>In one 110-prompt greedy-decoding evaluation, a small edit to four attention heads brought the repetition rate from 5% to 1.8%. That says something about duplication, not whether every playlist is good.</p><p><a href="/blog/2026-12-29-juke-repeat-suppression.html">Read the experiment in Field notes ↗</a></p>`,
+    longform: `<p>I wanted to learn how to train a model. A playlist sounded more interesting than another chatbot.</p><h2>Records, not recommendations in prose</h2><p>Juke generates semantic song IDs rather than a plausible-looking list of titles. That gives the experiment a measurable failure: did it recommend the same track twice?</p><p>In one 110-prompt greedy-decoding evaluation, a small edit to four attention heads brought the repetition rate from 5% to 1.8%. That says something about duplication, not whether every playlist is good.</p>`,
   },
   {
     slug: "gg-eink",
