@@ -1,0 +1,56 @@
+{
+  "product-launches": {
+    "heading":"Mutual fund baskets",
+    "intro":"Helping investors start with a goal rather than a fund name.",
+    "sections":[
+      ["The problem","During the pivot to mutual funds at Fabits, interviews and support tickets kept surfacing the same question: which fund should I buy? A list of funds was useful to experienced investors, but it didn't help a first-time investor decide what was right for their goal."],
+      ["The decision","I chose a goal-based basket approach. The investor could start with a goal and use a pre-built allocation rather than research every fund independently. With a two-engineer team and one designer, we prioritised a simple admin interface that let the team manage allocations without a more complex portfolio engine."],
+      ["What we shipped","A goal-selection and basket-investing journey, plus the allocation management interface. This was one of four investment product launches; collectively, mutual funds, IPOs, SGBs and baskets lifted activation-to-invest from 14% to 29%. That is the combined launch outcome, not a metric attributable to baskets alone."]
+    ]
+  },
+  "user-growth": {
+    "heading":"Mutual fund search",
+    "intro":"Giving experienced investors a direct way to discover and buy funds.",
+    "sections":[
+      ["The problem","Not everyone wanted a managed basket. Experienced investors wanted to choose their own funds and needed enough data to compare them. We had a two-month product timeline and a small engineering team."],
+      ["The decision","I prioritised search, filtering and the investment journey over more advanced analytics. I worked with design on how to present the fund data and with engineering on mapping the BSE StAR MF integration so the experience remained understandable."],
+      ["What we shipped","Direct mutual fund discovery and transactions in the two-month delivery window. The work was part of the investment product expansion that raised activation-to-invest from 14% to 29% across the four launches."]
+    ]
+  },
+  "compliance": {
+    "heading":"Brand & interface redesign",
+    "intro":"Making an inherited functional MVP easier to learn and use.",
+    "sections":[
+      ["The problem","The product worked, but an inconsistent interface made it harder for users to navigate and for the team to add new features. Redesigning everything at once would put existing journeys at risk and consume the team's limited bandwidth."],
+      ["The decision","I worked with the designer on a shared design system and prioritised the screens and flows that mattered most. We coordinated the implementation with engineering in phases, maintaining the working product while the experience changed."],
+      ["What we shipped","A redesigned investment experience with reusable interface components and a more consistent visual language. The design system gave the team a foundation for subsequent features. It was a platform redesign, not a standalone growth experiment."]
+    ]
+  },
+  "ux-enhancement": {
+    "heading":"KYC & authentication",
+    "intro":"Making it easier to enter a regulated investment product without weakening verification.",
+    "sections":[
+      ["The problem","Manual identity verification held back new investors. They could express interest, but the wait between signup, eligibility and investing introduced unnecessary friction. KYC was mandatory; removing the requirement was never an option."],
+      ["The decision","I led the product work on digital KYC, coordinating design, engineering and the third-party identity and KRA integrations. We used HyperVerge for document verification and liveness checks, and the flow incorporated KRA record validation. The work was about designing a better verification journey, not simply shortening a form."],
+      ["The result","Average onboarding time fell from two days to 3.5 minutes. KYC completion increased from 48% to 72%. Biometric authentication also improved returning-user rate from 28% to 36% within 30 days by reducing login friction."]
+    ]
+  },
+  "upi-autopay": {
+    "heading":"Events & notifications",
+    "intro":"Building the feedback loop behind product analytics and investor communication.",
+    "sections":[
+      ["The problem","A product team cannot reliably improve a funnel that it cannot observe. Investors also need to know when the status of a transaction changes; good notifications are part of a trustworthy product."],
+      ["The decision","I worked on event instrumentation, system monitoring and communication workflows that supported the build-measure-learn cycle. Lifecycle segmentation and behaviour-based nudges connected the analytics to re-engagement rather than treating events as a dashboard exercise."],
+      ["The result","Integrating Mixpanel and CleverTap enabled targeted re-engagement at key drop-off points; the repeat-investment rate moved from 21% to 33%. This was the lifecycle segmentation and nudges outcome reported in my CV."]
+    ]
+  },
+  "analytics": {
+    "heading":"IPO & SGB investments",
+    "intro":"Expanding the investment experience into primary market products.",
+    "sections":[
+      ["The problem","Our customers already invested in secondary-market stocks and ETFs. IPOs and Sovereign Gold Bonds offered a way to expand their options, but required different application and transaction handling."],
+      ["The decision","I coordinated the product and technical work on the IPO ASBA flow and exchange integration. The design had to make a potentially unfamiliar fund-blocking flow clear and account for the constraints of the underlying systems."],
+      ["What we shipped","IPO and SGB application journeys, giving existing investors access to primary-market investments through the product. These were two of the four investment product launches associated with the combined 14% to 29% activation-to-invest improvement."]
+    ]
+  }
+}

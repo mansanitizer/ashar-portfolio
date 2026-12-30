@@ -1,25 +1,17 @@
 import { test, expect } from "@playwright/test";
-test("3D payload is opt-in and assembled view is reversible, including fallback", async ({
-  page,
-}) => {
-  test.setTimeout(65000); // Permit first-time shader compilation on software-only CI.
-  const loads = [];
-  page.on("request", (r) => {
-    if (r.url().includes("pocket-terminal.glb")) loads.push(r.url());
-  });
+test("homepage makes product impact legible before personal builds and loads no fictional visual", async ({page}) => {
+  const requests=[];
+  page.on("request",r=>requests.push(r.url()));
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Ashar");
-  expect(loads.length).toBe(0);
-  await page.getByRole("button", { name: "Inspect in 3D" }).click();
-  await expect(
-    page.getByRole("button", { name: "Assemble", exact: true }),
-  ).toBeVisible({ timeout: 30000 });
-  await page.getByRole("button", { name: "Assemble", exact: true }).click();
-  await expect(page.locator("#figure-state")).toContainText("Assembled");
-  await page.getByRole("button", { name: "Explode", exact: true }).click();
-  await expect(page.locator("#figure-state")).toContainText("Exploded");
-  await page.getByRole("button", { name: "Done", exact: true }).click();
-  await expect(page.locator("#model-tools")).toBeHidden();
+  await expect(page.getByRole("heading", {level:1})).toContainText("I build investment products.");
+  await expect(page.locator(".identity-portrait img")).toHaveAttribute("src","/bench/ashar.webp");
+  await expect(page.locator("#work")).toContainText("48% → 72%");
+  await expect(page.locator("#work")).toContainText("14% → 29%");
+  await expect(page.locator("#projects")).toContainText("I learn by building.");
+  expect(await page.locator("#work").boundingBox().then(b=>b.y)).toBeLessThan(await page.locator("#projects").boundingBox().then(b=>b.y));
+  expect(requests.some(u=>u.includes("pocket-"))).toBe(false);
+  await page.getByRole("link",{name:"See my work"}).click();
+  await expect(page).toHaveURL(/#work$/);
 });
 test("reduced-motion, small-screen menu, feeds and blog round trip", async ({
   page,
@@ -65,26 +57,19 @@ test("no video request until play; podcast and social destinations are correct",
   await page.keyboard.press("Escape");
   await expect(page.locator("#video-frame iframe")).toHaveCount(0);
 });
-test("no-WebGL still works & both local renders load", async ({ page }) => {
-  await page.addInitScript(() => {
-    const orig = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
-      return String(type).includes("webgl")
-        ? null
-        : orig.call(this, type, ...args);
-    };
-  });
-  await page.goto("/");
-  await page.locator("#inspect-button").click();
-  await expect(page.locator("#inspect-button")).toContainText("Studio views");
-  await page.locator("#assemble").click();
-  await expect(page.locator("#model-poster")).toHaveAttribute(
-    "src",
-    "/bench/pocket-assembled.webp",
-  );
-  await page.waitForFunction(
-    () => document.querySelector("#model-poster")?.naturalWidth > 0,
-  );
+test("complete grouped archive and real GG description remain available without WebGL",async({page})=>{
+ await page.addInitScript(()=>{
+   const orig=HTMLCanvasElement.prototype.getContext;
+   HTMLCanvasElement.prototype.getContext=function(type,...args){return String(type).includes("webgl")?null:orig.call(this,type,...args)}
+ });
+ await page.goto("/");
+ await expect(page.locator(".builds-catalogue .builds-group")).toHaveCount(4);
+ await expect(page.locator(".builds-catalogue li")).toHaveCount(15);
+ await expect(page.locator("#video-open img")).toHaveAttribute("src","/bench/nextleap-original.jpg");
+ await page.locator(".gg-feature").click();
+ await expect(page.locator(".article-header")).toContainText("GG — E-ink Learner");
+ await expect(page.locator(".prose")).toContainText("Grandpa Guru");
+ await expect(page.locator("video")).toHaveAttribute("poster","/bench/eink.webp");
 });
 test("companion game and flashcards keep their original entry points", async ({
   page,

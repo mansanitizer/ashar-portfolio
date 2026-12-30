@@ -1,53 +1,38 @@
-# Portfolio rebuild
+# Ashar.site editorial portfolio
 
-The portfolio is now an independent multi-page site with its own styles and
-interaction code. It does not load the old homepage JavaScript or CSS.
+The homepage is written around a single proposition: Ashar's real product work is
+informed by his experience in law and his independent technical builds. Product
+outcomes precede projects. Product and project pages retain the original source
+material, including original figures, videos and decks; direct facts and metrics
+are scoped to the public CV and original portfolio. The GG e-ink learner is the
+2024 child-oriented learning prototype, not a remote phone or pocket terminal.
 
-## Design
+The own-source portrait and original YouTube CDN image
+`https://i.ytimg.com/vi/IlZNzD0GKhw/maxresdefault.jpg` are displayed without
+synthetic likeness or graphic reconstruction. The video is requested only on
+play. Project previews are either explicit project illustrations, original
+screens, measurements, or frames from published demos. There are no fabricated
+3D hardware models. Hover perspective, controlled image parallax, reveal and
+navigation transitions enhance the real visual material; all content is
+available with JavaScript disabled and reduced motion.
 
-Cobalt accents, oversized typography, a narrow navigation rail, larger work
-previews, and an editorial layout. Light/dark appearance, accent selection,
-high contrast, native dialogs, focus return, and reduced motion are supported.
-The existing random seed `35456546222620412887` generates the radial hero mark.
-Emil Kowalski's `emil-design-eng` skill informed the interaction design.
+Research used the actual designs and case studies of ankur.pm, robford.work,
+jhey.dev, maggieappleton.com, rauno.me/craft and muszarski.com/en/blog/case-study/.
+The decisions are information hierarchy and visual rhythm, not copying other
+sites' typography, assets or styling.
 
-## Content and routes
+## Maintenance
 
-- Homepage: six Fabits projects, outcomes, biography, full toolkit, three
-  certifications, video introduction, CV, and contact details.
-- `/playground.html`: seven searchable/filterable independent projects.
-- `/projects/<project>.html`: seven project pages with original write-ups,
-  media, external links, and expandable presentation slides.
-- `/projects/work-<id>.html`: six readable Fabits case studies.
-- The game is omitted from the new navigation. Its old route is retained.
+- `scripts/generate-site.mjs` is the source of generated HTML.
+- `src/content/case-narratives.json` contains the reader-first professional case
+  studies, and `src/content/work.js` retains the original supporting project deck.
+- `src/content/projects.js`, `src/content/bench.js`, and
+  `src/content/project-details.json` contain the independent project archive.
+- `src/content/blog.json` supplies the blog, home note list and RSS. See BLOG.md.
+- `src/site.css`, `src/site.js`, and `src/workbench.js` implement layout and
+  interactions. The existing privacy preferences, contacts, game and flashcards
+  retain their original routes and behavior.
 
-`src/content/work.js` preserves the existing case studies.
-`src/content/project-details.json` preserves the original project articles and
-slides. `src/content/projects.js` supplies project metadata.
-`scripts/generate-site.mjs` generates the HTML; edit that source rather than the
-generated files. Run `npm run generate` after changes, or `npm run build`, which
-regenerates automatically. CSS and interactions live in `src/site.css` and
-`src/site.js`.
-
-## Contact and analytics
-
-The form uses the existing API client's `/api/contact` endpoint and documented
-payload. Success requires `{ "success": true }`; errors leave the user's input
-in place and show the email fallback. Tests mock this endpoint: delivery to the
-live backend has not been tested. Existing `VITE_API_BASE_URL`, `VITE_API_KEY`,
-`VITE_POSTHOG_KEY`, and `VITE_POSTHOG_HOST` configuration remains supported.
-Analytics respects the stored opt-out preference.
-
-## Local use
-
-`npm ci`, then `npm run dev`. Production: `npm run build` and `npm run preview`.
-Changes have not been deployed to ashar.site.
-
-## Verification
-
-`npm run build` and all five Playwright tests pass. Run `npm run test:e2e`
-after building (install Chromium with `npx playwright install chromium`, or
-set `CHROME_PATH` to an existing Chrome executable). The suite covers project
-search, certificate keyboard navigation and focus return, contact validation
-and mocked delivery outcomes, saved preferences, four viewport widths, and all
-13 detail pages.
+Build: `npm ci && npm run build`; verify links with
+`python scripts/check-links.py`; then run `npm run test:e2e`. Contact
+submission is mocked in tests; no real contact data is sent.

@@ -7,10 +7,10 @@ const $$ = selector => [...document.querySelectorAll(selector)];
 const read = (key, fallback) => { try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; } };
 const save = (key, value) => { try { localStorage.setItem(key, value); } catch { /* Preferences still work for this visit. */ } };
 let theme = read('theme', 'light');
-let accent = read('portfolio-accent', '#b34320');
+let accent = read('portfolio-accent', '#795500');
 let contrast = read('colorblindMode', 'false') === 'true';
 let tracking = read('trackingEnabled', 'true') !== 'false';
-const accents = ['#b34320', '#3155e7', '#8b4bce', '#17755d', '#a43b4a', '#695428'];
+const accents = ['#795500', '#3155e7', '#8b4bce', '#17755d', '#a43b4a', '#695428'];
 function applyPreferences() {
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.contrast = String(contrast);
@@ -18,7 +18,7 @@ function applyPreferences() {
     $('#theme-setting').checked = theme === 'dark';
     $('#contrast-setting').checked = contrast;
     $('#tracking-setting').checked = tracking;
-    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1c211d' : '#f8f7f1';
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#21211e' : '#fbfaf7';
     $$('[data-accent]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.accent === accent)));
 }
 applyPreferences();
@@ -83,6 +83,7 @@ function filterProjects() {
         card.hidden = !((filter === 'All' || card.dataset.category === filter) && card.dataset.search.includes(search));
         if (!card.hidden) count++;
     });
+    $$('.directory-group').forEach(group => group.hidden = !group.querySelector('.project-card:not([hidden])'));
     $('#project-count').textContent = `${count} project${count === 1 ? '' : 's'}`;
     $('#no-projects').hidden = count !== 0;
 }
